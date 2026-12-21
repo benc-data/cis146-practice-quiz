@@ -30,6 +30,7 @@ h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .btn.alt{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .btn.alt:hover{border-color:var(--ink)}
+.btn.small{padding:7px 14px;font-size:14px}
 .note{color:var(--muted);font-size:14px}
 .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 18px}
 .bar>i{display:block;height:100%;background:var(--teal);transition:width .3s}
@@ -77,12 +78,15 @@ footer{max-width:760px;margin:0 auto 40px;padding:0 20px;color:var(--muted);font
     <div class="chips" id="modes">
       <button class="chip mode" data-mode="midterm" aria-pressed="false">Midterm prep<small>Weeks 1–4</small></button>
       <button class="chip mode" data-mode="final" aria-pressed="true">Final prep<small>All weeks</small></button>
-      <button class="chip mode" data-mode="custom" aria-pressed="false">Pick my own<small>By week or app</small></button>
+      <button class="chip mode" data-mode="week" aria-pressed="false">Study by week<small>Choose the weeks</small></button>
+      <button class="chip mode" data-mode="topic" aria-pressed="false">Study by topic<small>Choose the apps</small></button>
     </div>
-    <div id="custom" class="hidden">
-      <h2>Weeks</h2>
+    <div id="weekBox" class="hidden">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Weeks</h2><button class="btn alt small" data-all="weeks">Select all</button></div>
       <div class="chips" id="weeks"></div>
-      <h2>Apps and topics</h2>
+    </div>
+    <div id="topicBox" class="hidden">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Topics</h2><button class="btn alt small" data-all="topics">Select all</button></div>
       <div class="chips" id="topics"></div>
     </div>
     <h2>2. How many questions?</h2>
@@ -143,7 +147,8 @@ footer{max-width:760px;margin:0 auto 40px;padding:0 20px;color:var(--muted);font
   const WEEKS = [...new Set(Q.map(q => q.week))].sort((a,b)=>a-b);
   const TOPICS = ["Windows","Office","Word","Excel","Access","PowerPoint","AI"].filter(t => Q.some(q => q.topic === t));
   const TOPIC_LABEL = {AI:"Generative AI", Office:"Office basics"};
-  const S = {mode:"final", n:20, weeks:new Set(WEEKS), topics:new Set(TOPICS)};
+  const S = {mode:"final", n:20, weeks:new Set(), topics:new Set()};
+  const ALL = {weeks:WEEKS, topics:TOPICS};
   let run = null;
 
   function chip(container, label, pressed, onClick){
@@ -152,8 +157,14 @@ footer{max-width:760px;margin:0 auto 40px;padding:0 20px;color:var(--muted);font
     b.onclick = () => { onClick(b); refresh(); };
     container.appendChild(b); return b;
   }
-  WEEKS.forEach(w => chip($("weeks"), "Week " + w, true, b => toggle(S.weeks, w, b)));
-  TOPICS.forEach(t => chip($("topics"), TOPIC_LABEL[t] || t, true, b => toggle(S.topics, t, b)));
+  WEEKS.forEach(w => chip($("weeks"), "Week " + w, false, b => toggle(S.weeks, w, b)).dataset.v = w);
+  TOPICS.forEach(t => chip($("topics"), TOPIC_LABEL[t] || t, false, b => toggle(S.topics, t, b)).dataset.v = t);
+  document.querySelectorAll("[data-all]").forEach(btn => btn.onclick = () => {
+    const key = btn.dataset.all, set = S[key], fill = set.size < ALL[key].length;
+    set.clear(); if (fill) ALL[key].forEach(v => set.add(v));
+    $(key).querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", fill));
+    refresh();
+  });
   function toggle(set, v, b){ set.has(v) ? set.delete(v) : set.add(v); b.setAttribute("aria-pressed", set.has(v)); }
   function single(group, attr, fn){
     group.querySelectorAll(".chip").forEach(b => b.onclick = () => {
@@ -161,18 +172,21 @@ footer{max-width:760px;margin:0 auto 40px;padding:0 20px;color:var(--muted);font
       fn(b.dataset[attr]); refresh();
     });
   }
-  single($("modes"), "mode", m => { S.mode = m; $("custom").classList.toggle("hidden", m !== "custom"); });
+  single($("modes"), "mode", m => { S.mode = m; $("weekBox").classList.toggle("hidden", m !== "week"); $("topicBox").classList.toggle("hidden", m !== "topic"); });
   single($("counts"), "n", n => S.n = +n);
 
   function pool(){
     if (S.mode === "midterm") return Q.filter(q => q.exams.includes("midterm"));
     if (S.mode === "final") return Q.slice();
-    return Q.filter(q => S.weeks.has(q.week) && S.topics.has(q.topic));
+    if (S.mode === "week") return Q.filter(q => S.weeks.has(q.week));
+    return Q.filter(q => S.topics.has(q.topic));
   }
   function refresh(){
     const n = pool().length;
-    $("pool").textContent = n + " practice questions match";
+    const pick = S.mode === "week" ? "one week" : "one topic";
+    $("pool").textContent = n ? n + " practice questions match" : "Choose at least " + pick + " to start";
     $("start").disabled = n === 0;
+    document.querySelectorAll("[data-all]").forEach(b => b.textContent = S[b.dataset.all].size === ALL[b.dataset.all].length ? "Deselect all" : "Select all");
   }
   function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   function show(id){ ["setup","quiz","results"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }

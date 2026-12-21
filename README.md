@@ -1,6 +1,6 @@
 # CIS 146 Practice Quiz
 
-A one-page practice quiz for CIS 146 Computer Applications. Students choose midterm prep (Weeks 1–4), final prep (all weeks) or their own mix of weeks and apps, then answer one question at a time with instant feedback and a short explanation.
+A one-page practice quiz for CIS 146 Computer Applications. Students choose midterm prep (Weeks 1–4), final prep (all weeks), study by week or study by topic, then answer one question at a time with instant feedback and a short explanation.
 
 These are practice questions written to cover the same skills as the course. They are not the exam questions.
 
