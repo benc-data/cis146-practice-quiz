@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIS 146 Practice Quiz</title>
+<meta name="description" content="Practice questions for CIS 146 Computer Applications: Windows, Word, Excel, Access, PowerPoint and Generative AI.">
+<style>
+:root{--ink:#14213d;--ink2:#3d4a66;--muted:#6b7590;--bg:#f4f6fa;--card:#fff;--line:#dfe4ee;--teal:#0f8b8d;--teal-bg:#e3f4f4;--amber:#e0a100;--good:#1a7f4b;--good-bg:#e5f5ec;--bad:#c0392b;--bad-bg:#fbeaea;--r:14px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--ink);color:#fff;padding:22px 20px 26px}
+header .wrap{max-width:760px;margin:0 auto}
+header .tag{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.08em;color:#8fd3d4}
+header h1{font-family:Cambria,Georgia,serif;font-size:30px;margin:4px 0 4px;font-weight:700}
+header p{margin:0;color:#c8d0e0;font-size:15px}
+main{max-width:760px;margin:-14px auto 40px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 2px 10px rgba(20,33,61,.06);margin-bottom:16px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:15px;cursor:pointer;font-family:inherit}
+.chip:hover{border-color:var(--teal)}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip.mode{padding:12px 18px;font-weight:600}
+.chip small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:13px 22px;font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:hover{background:#22325a}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.alt{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.alt:hover{border-color:var(--ink)}
+.note{color:var(--muted);font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 18px}
+.bar>i{display:block;height:100%;background:var(--teal);transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.pill{display:inline-block;background:var(--teal-bg);color:var(--teal);font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;margin-right:6px}
+.q{font-size:20px;font-weight:600;margin:12px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:16px;cursor:pointer;color:var(--ink);font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--teal);background:#f8fcfc}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink2)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.right .k{background:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.fb{margin-top:16px;border-radius:12px;padding:14px 16px;font-size:15px}
+.fb.good{background:var(--good-bg)}
+.fb.bad{background:var(--bad-bg)}
+.fb b{display:block;margin-bottom:2px}
+.actions{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px}
+.score{font-family:Cambria,Georgia,serif;font-size:56px;font-weight:700;line-height:1;margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:13px;color:var(--muted)}
+.miss{border-top:1px solid var(--line);padding:12px 0}
+.miss p{margin:2px 0}
+.miss .ans{color:var(--good);font-weight:600}
+.hidden{display:none}
+footer{max-width:760px;margin:0 auto 40px;padding:0 20px;color:var(--muted);font-size:13px;text-align:center}
+@media (max-width:520px){header h1{font-size:24px}.q{font-size:18px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="tag">&gt; CIS 146 · COMPUTER APPLICATIONS</div>
+  <h1>Practice Quiz</h1>
+  <p>Warm up for the midterm and final with practice questions on Windows, Word, Excel, Access, PowerPoint and AI.</p>
+</div></header>
+
+<main>
+<section id="setup">
+  <div class="card">
+    <h2>1. What are you studying for?</h2>
+    <div class="chips" id="modes">
+      <button class="chip mode" data-mode="midterm" aria-pressed="false">Midterm prep<small>Weeks 1–4</small></button>
+      <button class="chip mode" data-mode="final" aria-pressed="true">Final prep<small>All weeks</small></button>
+      <button class="chip mode" data-mode="custom" aria-pressed="false">Pick my own<small>By week or app</small></button>
+    </div>
+    <div id="custom" class="hidden">
+      <h2>Weeks</h2>
+      <div class="chips" id="weeks"></div>
+      <h2>Apps and topics</h2>
+      <div class="chips" id="topics"></div>
+    </div>
+    <h2>2. How many questions?</h2>
+    <div class="chips" id="counts">
+      <button class="chip" data-n="10" aria-pressed="false">10</button>
+      <button class="chip" data-n="20" aria-pressed="true">20</button>
+      <button class="chip" data-n="40" aria-pressed="false">40</button>
+      <button class="chip" data-n="0" aria-pressed="false">All</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="start">Start quiz</button>
+      <span class="note" id="pool"></span>
+    </div>
+  </div>
+  <p class="note" style="text-align:center">Tip: press 1–4 to answer and Enter for the next question.</p>
+</section>
+
+<section id="quiz" class="hidden">
+  <div class="card">
+    <div class="meta"><span id="qnum"></span><span id="qscore"></span></div>
+    <div class="bar"><i id="progress"></i></div>
+    <div><span class="pill" id="qtopic"></span><span class="pill" id="qweek"></span></div>
+    <div class="q" id="qtext"></div>
+    <div class="opts" id="opts"></div>
+    <div id="fb" class="fb hidden" role="status" aria-live="polite"></div>
+    <div class="actions">
+      <button class="btn alt" id="quit">End quiz</button>
+      <button class="btn" id="next" disabled>Next</button>
+    </div>
+  </div>
+</section>
+
+<section id="results" class="hidden">
+  <div class="card">
+    <h2>Your score</h2>
+    <div class="score" id="pct"></div>
+    <div class="note" id="raw"></div>
+    <div class="grid" id="bytopic"></div>
+    <div class="row">
+      <button class="btn" id="retry">Retry the ones I missed</button>
+      <button class="btn alt" id="again">New quiz</button>
+    </div>
+  </div>
+  <div class="card" id="missedCard">
+    <h2>Review what you missed</h2>
+    <div id="missed"></div>
+  </div>
+</section>
+</main>
+
+<footer>These are practice questions written to help you study the same skills. They are not the questions on the exam.</footer>
+
+<script src="questions.js"></script>
+<script>
+(function(){
+  const Q = window.QUESTIONS || [];
+  const $ = id => document.getElementById(id);
+  const WEEKS = [...new Set(Q.map(q => q.week))].sort((a,b)=>a-b);
+  const TOPICS = ["Windows","Office","Word","Excel","Access","PowerPoint","AI"].filter(t => Q.some(q => q.topic === t));
+  const TOPIC_LABEL = {AI:"Generative AI", Office:"Office basics"};
+  const S = {mode:"final", n:20, weeks:new Set(WEEKS), topics:new Set(TOPICS)};
+  let run = null;
+
+  function chip(container, label, pressed, onClick){
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = label; b.setAttribute("aria-pressed", pressed);
+    b.onclick = () => { onClick(b); refresh(); };
+    container.appendChild(b); return b;
+  }
+  WEEKS.forEach(w => chip($("weeks"), "Week " + w, true, b => toggle(S.weeks, w, b)));
+  TOPICS.forEach(t => chip($("topics"), TOPIC_LABEL[t] || t, true, b => toggle(S.topics, t, b)));
+  function toggle(set, v, b){ set.has(v) ? set.delete(v) : set.add(v); b.setAttribute("aria-pressed", set.has(v)); }
+  function single(group, attr, fn){
+    group.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+      group.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b));
+      fn(b.dataset[attr]); refresh();
+    });
+  }
+  single($("modes"), "mode", m => { S.mode = m; $("custom").classList.toggle("hidden", m !== "custom"); });
+  single($("counts"), "n", n => S.n = +n);
+
+  function pool(){
+    if (S.mode === "midterm") return Q.filter(q => q.exams.includes("midterm"));
+    if (S.mode === "final") return Q.slice();
+    return Q.filter(q => S.weeks.has(q.week) && S.topics.has(q.topic));
+  }
+  function refresh(){
+    const n = pool().length;
+    $("pool").textContent = n + " practice questions match";
+    $("start").disabled = n === 0;
+  }
+  function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function show(id){ ["setup","quiz","results"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+  function start(list){
+    const qs = shuffle(list.slice());
+    run = {qs: S.n && !list.retry ? qs.slice(0, S.n) : qs, i:0, right:0, answers:[]};
+    show("quiz"); render();
+  }
+  function render(){
+    const q = run.qs[run.i];
+    const order = q.tf ? [0,1] : shuffle([0,1,2,3]);
+    run.order = order; run.locked = false;
+    $("qnum").textContent = "Question " + (run.i + 1) + " of " + run.qs.length;
+    $("qscore").textContent = run.right + " correct";
+    $("progress").style.width = (run.i / run.qs.length * 100) + "%";
+    $("qtopic").textContent = TOPIC_LABEL[q.topic] || q.topic;
+    $("qweek").textContent = "Week " + q.week + " · " + q.moduleTitle;
+    $("qtext").textContent = q.q;
+    const box = $("opts"); box.innerHTML = "";
+    order.forEach((ci, k) => {
+      const b = document.createElement("button");
+      b.className = "opt"; b.dataset.ci = ci;
+      b.innerHTML = '<span class="k">' + (q.tf ? (ci === 0 ? "T" : "F") : "ABCD"[k]) + '</span><span></span>';
+      b.lastChild.textContent = q.choices[ci];
+      b.onclick = () => answer(ci);
+      box.appendChild(b);
+    });
+    $("fb").className = "fb hidden"; $("next").disabled = true;
+    $("next").textContent = run.i === run.qs.length - 1 ? "See my score" : "Next";
+  }
+  function answer(ci){
+    if (run.locked) return; run.locked = true;
+    const q = run.qs[run.i], ok = ci === q.answer;
+    if (ok) run.right++;
+    run.answers.push({q, ci, ok});
+    document.querySelectorAll(".opt").forEach(b => {
+      b.disabled = true;
+      const c = +b.dataset.ci;
+      if (c === q.answer) b.classList.add("right");
+      else if (c === ci) b.classList.add("wrong");
+    });
+    const fb = $("fb");
+    fb.className = "fb " + (ok ? "good" : "bad");
+    fb.innerHTML = "<b></b><span></span>";
+    fb.firstChild.textContent = ok ? "Correct!" : "Not quite. The answer is: " + q.choices[q.answer];
+    fb.lastChild.textContent = q.explain;
+    $("qscore").textContent = run.right + " correct";
+    $("next").disabled = false; $("next").focus();
+  }
+  function next(){
+    if (!run.locked) return;
+    run.i++;
+    run.i < run.qs.length ? render() : finish();
+  }
+  function finish(){
+    const done = run.answers.length;
+    if (!done){ show("setup"); return; }
+    const pct = Math.round(run.right / done * 100);
+    $("pct").textContent = pct + "%";
+    $("raw").textContent = run.right + " of " + done + " correct" + (pct >= 90 ? " · Excellent!" : pct >= 70 ? " · Nice work." : " · Review the misses below and try again.");
+    const by = {};
+    run.answers.forEach(a => { const t = TOPIC_LABEL[a.q.topic] || a.q.topic; by[t] = by[t] || [0,0]; by[t][1]++; if (a.ok) by[t][0]++; });
+    $("bytopic").innerHTML = "";
+    Object.entries(by).forEach(([t,[r,n]]) => {
+      const d = document.createElement("div"); d.className = "stat";
+      d.innerHTML = "<b></b><span></span>"; d.firstChild.textContent = r + " / " + n; d.lastChild.textContent = t;
+      $("bytopic").appendChild(d);
+    });
+    const missed = run.answers.filter(a => !a.ok);
+    $("missedCard").classList.toggle("hidden", !missed.length);
+    $("retry").classList.toggle("hidden", !missed.length);
+    $("missed").innerHTML = "";
+    missed.forEach(a => {
+      const d = document.createElement("div"); d.className = "miss";
+      d.innerHTML = "<p><b></b></p><p></p><p class='ans'></p><p class='note'></p>";
+      d.children[0].firstChild.textContent = a.q.q;
+      d.children[1].textContent = "You chose: " + a.q.choices[a.ci];
+      d.children[2].textContent = "Answer: " + a.q.choices[a.q.answer];
+      d.children[3].textContent = a.q.explain;
+      $("missed").appendChild(d);
+    });
+    run.missed = missed.map(a => a.q);
+    $("progress").style.width = "100%";
+    show("results");
+  }
+  $("start").onclick = () => start(pool());
+  $("next").onclick = next;
+  $("quit").onclick = finish;
+  $("again").onclick = () => show("setup");
+  $("retry").onclick = () => { const l = run.missed.slice(); l.retry = true; start(l); };
+  document.addEventListener("keydown", e => {
+    if ($("quiz").classList.contains("hidden") || e.altKey || e.ctrlKey || e.metaKey) return;
+    const k = e.key.toLowerCase();
+    const opts = [...document.querySelectorAll(".opt")];
+    let idx = "1234".indexOf(k); if (idx < 0) idx = "abcd".indexOf(k);
+    if (run.qs[run.i] && run.qs[run.i].tf) { if (k === "t") idx = 0; if (k === "f") idx = 1; }
+    if (idx >= 0 && opts[idx] && !run.locked) { e.preventDefault(); opts[idx].click(); }
+    else if (k === "enter" && run.locked) { e.preventDefault(); next(); }
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

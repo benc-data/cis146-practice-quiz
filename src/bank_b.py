@@ -1,0 +1,131 @@
+# Practice bank, part B (Weeks 6-9). Written new for practice; not taken from the exam banks.
+
+M8 = ("Excel Ch 1: Getting Started", 6, "Excel", [
+("What does Excel show for the formula =2+3*4?", ["14", "20", "24", "9"], "Excel multiplies before it adds, so 3*4 = 12, then 12 + 2 = 14. Use parentheses to change the order: =(2+3)*4 is 20."),
+("You type SUM(A1:A3) into a cell and Excel just shows the text. What did you leave off the front?", ["An equal sign (=)", "A dollar sign ($)", "A pound sign (#)", "A quotation mark (\")"], "Typing = tells Excel the cell holds a formula, not plain text."),
+("Your instructor says \"check cell C7\". Where do you look?", ["Column C, row 7", "Row C, column 7", "Sheet C, cell 7", "The 7th sheet, column C"], "A cell address always gives the column letter first, then the row number."),
+("You copy =B2*C2 from row 2 down to row 3. What does the copied formula become?", ["=B3*C3", "=B2*C2", "=B3*C2", "=C3*D3"], "Relative references shift to match the new location. That's the default for cell references."),
+("A tax rate is in cell F1, and every row's formula must keep pointing to it when copied. How should you write the reference?", ["$F$1", "F1", "F$", "#F1"], "Dollar signs make an absolute reference that doesn't shift when copied. Press F4 to add them while editing."),
+("Which tool fills in Mon, Tue, Wed and so on when you drag it?", ["The Fill Handle", "The Name Box", "The Formula Bar", "The Status Bar"], "Drag the small square at the corner of the selection to continue a series, also called AutoFill."),
+("Where can you type a cell address like Z500 to jump straight to it?", ["The Name Box", "The Formula Bar", "The Quick Access Toolbar", "The Status Bar"], "The Name Box, left of the Formula Bar, shows the active cell and lets you go to any address."),
+("You select a column of numbers. Where can you see their sum and average without writing a formula?", ["The status bar", "The Name Box", "The title bar", "Backstage view"], "The status bar shows quick stats, such as Average, Count and Sum, for the selected cells."),
+("Which button inserts =SUM() for the numbers above the active cell?", ["AutoSum", "Merge & Center", "Wrap Text", "Format Painter"], "AutoSum guesses the range and inserts SUM. It's on the Home tab in the Editing group, and Alt + = does the same."),
+("You type a long title in A1 and want two lines inside the same cell. What do you press?", ["Alt + Enter", "Enter", "Tab", "Ctrl + Enter"], "Alt + Enter adds a line break inside a cell. Enter moves down a cell."),
+("After typing in a cell, which key moves you one cell to the RIGHT?", ["Tab", "Enter", "Shift + Enter", "Home"], "Tab moves right, Enter moves down, and Shift + Enter moves up."),
+("What is an Excel file called?", ["A workbook", "A worksheet", "A database", "A ledger"], "A workbook is the file, and it holds one or more worksheets."),
+("Which number format lines up the $ sign at the left edge of the cell?", ["Accounting", "Currency", "General", "Percentage"], "Accounting lines up the $ at the left and shows two decimals. Currency puts the $ right next to the number."),
+("Which key starts the spell checker in Excel?", ["F7", "F2", "F4", "F9"], "F7 runs spell check in Word, Excel and PowerPoint."),
+("Excel stores dates as numbers behind the scenes, which is why you can subtract one date from another.", True, "True. Each date is a serial number (Jan 1, 1900 is 1), so =B2-A2 gives the days between them."),
+])
+
+M9 = ("Excel Ch 2: Formatting Cells", 6, "Excel", [
+("A cell shows ##### instead of a number. What is the usual fix?", ["Widen the column", "Delete the formula", "Change the font color", "Turn off gridlines"], "##### means the number doesn't fit. Double-click the right edge of the column heading to AutoFit it."),
+("You want the title centered across columns A through F. Which button does that in one click?", ["Merge & Center", "Wrap Text", "Center", "Orientation"], "Merge & Center joins the cells and centers the text. Use Unmerge Cells to undo it."),
+("A manager wants any sales under $1,000 to turn red automatically. What feature should you use?", ["Conditional formatting (Highlight Cells Rules)", "Format Painter", "Cell Styles", "Find and Replace"], "Conditional formatting changes formatting based on a cell's value, and it updates when the value changes."),
+("Which conditional formatting puts a colored bar inside each cell, longer for bigger values?", ["Data bars", "Icon sets", "Color scales", "Top/Bottom rules"], "Data bars work like a tiny bar chart inside each cell."),
+("You need to highlight the top 10% of test scores. Which rule category?", ["Top/Bottom Rules", "Highlight Cells Rules", "Data Bars", "New Comment"], "Top/Bottom Rules handle top or bottom N items or percentages, and above or below average."),
+("You select a cell and press Delete. What is removed?", ["Only the contents, not the formatting", "The contents and the formatting", "The whole column", "Only the formatting"], "Delete clears the contents. Use Clear > Clear All to remove the formatting too."),
+("Long text in a cell runs into the next column. Which button keeps it inside the cell on several lines?", ["Wrap Text", "Merge & Center", "Shrink to Fit", "Indent"], "Wrap Text makes the row taller so the text stays inside the cell's width."),
+("You only want to print A1:F20 of a big sheet, every time. What should you set?", ["A print area", "A page break", "Freeze Panes", "A cell style"], "Page Layout > Print Area > Set Print Area saves the range to print."),
+("You select a block of sales numbers and want quick totals and chart ideas without using the mouse. Which shortcut?", ["Ctrl + Q", "Ctrl + A", "Alt + Q", "Ctrl + Shift + Q"], "Ctrl + Q opens Quick Analysis, with quick formatting, charts, totals and more."),
+("Which button changes the background color of a cell?", ["Fill Color", "Font Color", "Borders", "Cell Styles"], "Fill Color (the paint bucket) colors the background. Font Color colors the text."),
+("You want to paste only the results of some formulas, not the formulas themselves. Which paste option?", ["Values", "Formulas", "Keep Source Formatting", "Transpose"], "Paste Values keeps the numbers you see and drops the formulas behind them."),
+("A Cell Style applies several formats, such as a font, a fill and a border, in one click.", True, "True. Cell Styles are on the Home tab."),
+("You used Clear Formats on a range, but cells still turn red when values drop. Why?", ["Conditional formatting rules have to be removed with Clear Rules", "Clear Formats only works on text", "The workbook is read-only", "The column is too narrow"], "Clear Formats leaves conditional formatting rules alone. Use Conditional Formatting > Clear Rules."),
+("Which tab holds Margins, Orientation and Print Titles?", ["Page Layout", "Home", "Data", "Formulas"], "Page setup commands are on the Page Layout tab."),
+])
+
+M10 = ("Excel Ch 3: Formulas and Functions", 7, "Excel", [
+("Which function counts the cells in B2:B30 that are not empty, including text?", ["COUNTA", "COUNT", "COUNTBLANK", "SUM"], "COUNTA counts anything that isn't blank. COUNT counts only numbers."),
+("A teacher wants \"Pass\" when B2 is 70 or higher and \"Retake\" otherwise. Which formula is right?", ["=IF(B2>=70,\"Pass\",\"Retake\")", "=IF(B2>70,Pass,Retake)", "=IF(\"Pass\",B2>=70,\"Retake\")", "=IF(B2>=70;\"Retake\";\"Pass\")"], "IF(logical_test, value_if_true, value_if_false). Text results need quotation marks."),
+("In =PMT(5%/12, 60, -18000), what does 60 stand for?", ["The number of payments (Nper)", "The interest rate", "The loan amount", "The payment due date"], "PMT needs the rate per period, the number of payments, and the present value (the loan amount)."),
+("Why is the yearly rate divided by 12 in a car-loan PMT formula?", ["Because payments are monthly", "To convert it to a percentage", "Because Excel needs whole numbers", "To round the answer"], "The rate must match the payment period. Monthly payments need a monthly rate."),
+("Which formula gives the lowest value in C2:C40?", ["=MIN(C2:C40)", "=LOW(C2:C40)", "=SMALL(C2:C40)", "=MAX(C2:C40)"], "MIN returns the smallest value, and MAX returns the largest."),
+("Which function shows today's date and updates every day, with no time?", ["=TODAY()", "=NOW()", "=DATE()", "=DAY()"], "TODAY gives just the date. NOW gives the date and the time."),
+("A1 holds \"Smith\" and B1 holds \"Ana\". Which formula shows \"Ana Smith\"?", ["=CONCAT(B1,\" \",A1)", "=CONCAT(A1,B1)", "=B1+A1", "=JOIN(B1 A1)"], "CONCAT joins text. The \" \" in the middle adds the space between the names."),
+("Names were typed as \"jOHN dOE\". Which function makes it \"John Doe\"?", ["PROPER", "UPPER", "LOWER", "TRIM"], "PROPER capitalizes the first letter of each word. UPPER makes every letter a capital."),
+("You type a car model in E2 and want its price from a list. Which newer function finds it, searching any direction?", ["XLOOKUP", "VLOOKUP", "COUNTIF", "INDEX only"], "XLOOKUP searches a lookup range and returns the matching value from a return range, in any direction."),
+("Which of these is a valid range name in Excel?", ["Tax_Rate", "Tax Rate", "2027Rate", "B5"], "Names can't have spaces, can't start with a number and can't look like a cell address."),
+("Which formula shows cell B4 from a sheet named Budget?", ["=Budget!B4", "=Budget.B4", "=B4@Budget", "=Budget:B4"], "Use the sheet name, an exclamation point, then the cell address."),
+("A cell shows #NAME?. What is the most likely cause?", ["A misspelled function name, such as =SUMM(A1:A5)", "The column is too narrow", "Dividing by zero", "A deleted cell reference"], "#NAME? means Excel doesn't recognize a name or function. #DIV/0! comes from dividing by zero."),
+("Where can you see, edit or delete every named range in a workbook?", ["Name Manager on the Formulas tab", "The Status bar", "Page Layout > Print Titles", "Home > Clear"], "Name Manager lists every named range and what it refers to."),
+("A small green triangle in a cell's corner means Excel thinks the formula might have an error.", True, "True. Click the warning icon to see what Excel spotted and how to fix it."),
+("Trace Dependents draws arrows to the cells whose formulas USE the selected cell.", True, "True. Trace Precedents shows the opposite: the cells that feed the selected formula."),
+])
+
+M11 = ("Access Ch 1: Getting Started", 7, "Access", [
+("In an Access table, what is each row?", ["A record", "A field", "A query", "A report"], "Each row is one record, such as one student. Each column is a field, such as LastName."),
+("In an Access table, what is each column?", ["A field", "A record", "A form", "A macro"], "A field holds one kind of data for every record."),
+("Which Access object stores the data itself?", ["Tables", "Forms", "Reports", "Queries"], "Tables hold the data. Forms, queries and reports all show or use what's in the tables."),
+("Which object is best for printing a neat summary for a meeting?", ["A report", "A table", "A form", "The Navigation Pane"], "Reports are made for printing and sharing results."),
+("Which object asks a question, like \"show all customers in Mobile\"?", ["A query", "A form", "A report", "A macro"], "Queries filter, sort and combine data from tables."),
+("Which object shows one record at a time on a friendly screen for data entry?", ["A form", "A report", "A table in Datasheet view", "A query"], "Forms make data entry easier and safer, and their data is stored in the table underneath."),
+("You type a new record and move to the next row. When is it saved?", ["Right away, when you leave the record", "Only when you press Ctrl + S", "Only when you close Access", "Never, until you click Save Record"], "Access saves a record as soon as you move off it. There's no Save step for data."),
+("Unlike Word, Access asks you to name and save the database file when?", ["Before you start, when you create it", "Only when you close it", "Never", "After the first report"], "A new database must be named and saved first, because it saves data as you go."),
+("Which field uniquely identifies each record, such as StudentID?", ["The primary key", "The foreign key", "The caption", "The input mask"], "A primary key holds a different value in every record, so no two records match."),
+("Two tables are linked when one table includes the other table's key field. What does that make Access?", ["A relational database", "A spreadsheet", "A flat file", "A template"], "Relational databases link tables through shared key fields, so data isn't repeated."),
+("Which Access feature cleans up wasted space in the file and can fix small problems?", ["Compact & Repair", "Back Up Database", "Sort Ascending", "Datasheet view"], "Compact & Repair shrinks the file and fixes it. A backup is a separate copy and doesn't clean anything up."),
+("Which view shows a table's data in rows and columns, like a spreadsheet?", ["Datasheet view", "Design view", "Print Preview", "Layout view"], "Datasheet view is for the data. Design view is for setting up fields and data types."),
+("You can press Undo to bring back a record you just deleted.", False, "False. Deleting a record in Access is permanent, and Access warns you first."),
+("Access shows a security warning when you open a database with content it has disabled, such as macros.", True, "True. Click Enable Content only if you trust where the file came from."),
+])
+
+M12 = ("PowerPoint Ch 1: Getting Started", 8, "PowerPoint", [
+("Which key starts a slide show from the very first slide?", ["F5", "F7", "Shift + F5", "Esc"], "F5 starts from the beginning, and Shift + F5 starts from the current slide."),
+("Which keyboard shortcut adds a new slide?", ["Ctrl + M", "Ctrl + N", "Ctrl + S", "Ctrl + D"], "Ctrl + M adds a new slide. Ctrl + N starts a new presentation."),
+("Which view shows thumbnails of every slide so you can drag them into a new order?", ["Slide Sorter", "Normal", "Notes Page", "Reading View"], "Slide Sorter is the easiest place to reorder, copy or delete slides."),
+("Where do you type reminders that only the presenter sees?", ["The Notes pane", "The title placeholder", "The slide footer", "A text box off the slide"], "Speaker notes show in Presenter View and on Notes Pages, but not on the projected slide."),
+("When you present with two screens, which view shows you your notes and the next slide while the audience sees only the current slide?", ["Presenter View", "Slide Sorter", "Outline View", "Normal View"], "Presenter View gives you notes, a timer and a preview of the next slide."),
+("The dotted boxes on a new slide that say \"Click to add title\" are called...", ["Placeholders", "Text boxes", "Shapes", "Sections"], "Placeholders come from the slide layout and keep text in a consistent place."),
+("Dev gives every slide title the same font, color and spot so the deck feels connected. Which design principle is that?", ["Recurrence (repetition)", "Contrast", "Proximity", "Asymmetry"], "Repeating design elements makes slides look like one connected deck."),
+("A list of 14 short items won't fit down one slide. What is a good fix?", ["Split the text into two columns", "Shrink the font to 8 point", "Remove the title", "Add more bullets"], "The Columns button divides a placeholder into two or more columns."),
+("Text sits in the middle of a tall box, but you want it pinned to the top edge. Which command?", ["Align Text > Top", "Align Left", "Justify", "Text Direction"], "Align Text sets the text's vertical position: Top, Middle or Bottom."),
+("Which keyboard shortcut undoes your last action in PowerPoint?", ["Ctrl + Z", "Ctrl + Y", "Ctrl + U", "Ctrl + X"], "Ctrl + Z undoes and Ctrl + Y redoes, just like in Word and Excel."),
+("Your slides are finished and the talk is tomorrow. What should you do next?", ["Rehearse it out loud", "Add more animations", "Change the theme", "Delete the speaker notes"], "Practicing out loud, ideally timed, catches problems before your audience does."),
+("Pressing B during a slide show turns the screen black until you press it again.", True, "True. W turns it white. It's handy when you want attention on you, not the slide."),
+])
+
+M13 = ("PowerPoint Ch 2: Adding Content", 8, "PowerPoint", [
+("You build slides from a Word outline. Which Word style becomes each slide's title?", ["Heading 1", "Heading 2", "Normal", "Title"], "Heading 1 becomes the slide title and Heading 2 becomes the first-level bullets."),
+("Which graphic can you turn in three dimensions to show it from different angles?", ["3D model", "Icon", "SmartArt", "WordArt"], "3D models can be rotated on three axes. Icons and pictures are flat."),
+("A slide shows a company's departments as a top-down chart of boxes. Which tool makes that fastest?", ["SmartArt (Hierarchy)", "A table", "WordArt", "Text box"], "SmartArt's Hierarchy layouts build org charts."),
+("The placeholder with small icons for Table, Chart, SmartArt, Pictures and Video is called a...", ["Content placeholder", "Title placeholder", "Footer placeholder", "Sorter placeholder"], "A content placeholder can hold many kinds of content."),
+("You add an audio clip to a slide. What appears on the slide?", ["A speaker (audio) icon", "A video window", "Nothing at all", "A hyperlink"], "Audio adds a speaker icon. You can hide it during the show in the Playback tab."),
+("Which tab lets you trim a video and set it to start automatically?", ["Playback", "Transitions", "Design", "Review"], "The Playback tab appears when the video is selected and has Trim Video and the Start options."),
+("You want stylish title text with a shadow and glow. Which feature?", ["WordArt", "SmartArt", "Text Highlight", "Placeholders"], "WordArt applies preset text effects, such as shadows, glows and reflections."),
+("Which command copies a slide's text to the Clipboard WITHOUT removing it?", ["Copy (Ctrl + C)", "Cut (Ctrl + X)", "Delete", "Paste (Ctrl + V)"], "Copy leaves the original where it is. Cut removes it."),
+("In a PowerPoint table, you click where the third row crosses the second column. What did you click?", ["A cell", "A field", "A record", "A frame"], "Tables in PowerPoint, Word and Excel all use cells."),
+("You need a short movie clip with no file of your own. Where can you find one?", ["Insert > Video > Stock Videos", "Design > Variants", "Transitions > Morph", "Review > Compare"], "Office includes free stock videos, images and icons on the Insert tab."),
+("Steps in a lab procedure must be done in order. Which list format should the slide use?", ["Numbered list", "Bulleted list", "Two columns", "No list"], "Numbers show the order."),
+("Icons are inserted as SVG graphics, so they stay sharp when resized.", True, "True. You can also recolor icons with Graphics Fill."),
+])
+
+M14 = ("PowerPoint Ch 3: Formatting Presentations", 9, "PowerPoint", [
+("Which effect controls how the NEXT slide appears, such as a fade?", ["A transition", "An animation", "A theme", "A variant"], "Transitions happen between slides. Animations move objects on a slide."),
+("You set up a perfect fly-in effect on one shape. Which tool copies it to other shapes?", ["Animation Painter", "Format Painter", "Duplicate", "Morph"], "Animation Painter copies animation settings the way Format Painter copies formatting."),
+("A logo uses a specific teal. Which tool lets you pick up that exact color from the slide?", ["Eyedropper", "Designer", "Theme Colors", "Gradient"], "The Eyedropper, in color menus, samples any color shown on screen."),
+("What is PowerPoint's default slide size?", ["Widescreen (16:9)", "Standard (4:3)", "Letter (8.5 x 11)", "A4"], "New presentations are widescreen 16:9. You can change this in Design > Slide Size."),
+("Which choice changes the colors and backgrounds of a theme while keeping its fonts and layout?", ["A theme variant", "A transition", "A section", "A slide layout"], "Variants on the Design tab offer different color sets for the same theme."),
+("A slide background fades smoothly from dark blue to light blue. What is that fill called?", ["Gradient", "Pattern", "Solid", "Texture"], "A gradient fill blends from one color to another."),
+("Which feature suggests professional layouts for your slide automatically?", ["Designer (Design Ideas)", "Slide Sorter", "Animation Pane", "Outline View"], "Designer suggests layouts based on your slide's pictures and text."),
+("Which tab do you use to change how a chart looks with one-click layouts and styles?", ["Chart Design", "Home", "View", "Slide Show"], "Chart Design has Quick Layout, Chart Styles and Change Colors."),
+("A theme includes coordinated colors, fonts and effects for the whole presentation.", True, "True. Changing the theme changes all the slides at once."),
+("Lena wants a shape to match the exact orange in a photo on her slide. Which tool should she use?", ["Eyedropper", "Designer", "Animation Painter", "Slide Sorter"], "The Eyedropper samples a color from the screen. Designer suggests layouts, not colors."),
+("Where do you see and reorder every animation on the current slide?", ["The Animation Pane", "The Notes pane", "Slide Sorter", "The Selection Pane only"], "The Animation Pane lists each effect in order and lets you change its timing."),
+("A Quick Style applies a set of formatting, such as fill, outline and effects, to a shape in one click.", True, "True. Quick Styles are on the Shape Format tab."),
+])
+
+M15 = ("Generative AI and Copilot", 9, "AI", [
+("Which prompt is most likely to get a useful answer from Copilot?", ["\"You're a study coach. Make a 5-question quiz on Excel IF functions for a beginner, with answers.\"", "\"Excel\"", "\"Help\"", "\"Tell me stuff about computers\""], "Good prompts give a role, a task, the audience and the format you want."),
+("Copilot gives you a statistic with a source you can't find anywhere. What should you do?", ["Treat it as possibly made up and check it in a reliable source", "Use it, since AI is always right", "Cite Copilot as the source", "Ask a friend if it sounds right"], "AI tools can \"hallucinate\", stating false facts confidently. Always check them."),
+("What does the term \"generative AI\" mean?", ["AI that creates new content, such as text, images or code", "AI that only sorts files", "A faster computer processor", "A type of antivirus"], "Generative AI produces new content from patterns it learned in training."),
+("Copilot and ChatGPT run on a kind of AI trained on enormous amounts of text. What is that kind of model called?", ["A large language model (LLM)", "A relational database", "A search index", "A spreadsheet model"], "LLMs predict and generate text, and they power chat tools like Copilot."),
+("Adding \"Explain it like I'm a new employee\" to a prompt changes what?", ["The audience and tone of the answer", "The file format", "The app being used", "The font"], "Naming the audience helps the AI pitch the level and wording correctly."),
+("Which is the most ethical way to use AI on a class paper?", ["Use it to brainstorm, then write in your own words and follow your instructor's AI policy", "Submit the AI's text as your own", "Use it to make up sources", "Paste in a classmate's essay to rewrite it"], "Use AI as a helper, not a ghostwriter, and follow course rules on whether and how to say you used it."),
+("You ask Copilot for a summary, then type \"Make it shorter and use bullets\". Why does that work?", ["Copilot remembers the conversation and refines its last answer", "It starts a brand-new search each time", "It only works in Word", "It doesn't work"], "Chat tools keep the context of the conversation, so you can refine answers with follow-up prompts."),
+("Which prompt asks for a specific output format?", ["\"List the five stages of the water cycle as a numbered list.\"", "\"Water cycle?\"", "\"What do you think about water?\"", "\"Talk about science\""], "Asking for a format, such as a numbered list or a table, gets you more usable results."),
+("What should you NOT type into a public AI chat tool?", ["Private information, such as Social Security numbers or passwords", "A question about Excel formulas", "A request for study tips", "A request to explain a term"], "Treat AI chats like public spaces. Keep personal and confidential data out of them."),
+("In PowerPoint, what can Copilot help with?", ["Drafting slides and suggesting content from a prompt", "Charging your laptop", "Grading your presentation for your teacher", "Replacing PowerPoint entirely"], "Copilot in PowerPoint can draft a deck, add slides and summarize. You still review and edit."),
+("Microsoft Designer is mainly for creating graphics, while Copilot chat is mainly for writing and answering questions.", True, "True. Designer generates images and designs from a description."),
+("AI answers can include mistakes, so the person using them is responsible for checking.", True, "True. You're responsible for what you submit, even if AI helped write it."),
+])
