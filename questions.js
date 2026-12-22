@@ -597,6 +597,165 @@ window.QUESTIONS = [
 "answer": 0
 },
 {
+"id": "m02-14",
+"module": 2,
+"moduleTitle": "Microsoft Office Essentials",
+"week": 1,
+"topic": "Office",
+"exams": [
+"midterm",
+"final"
+],
+"q": "Your group partner needs to edit the report you saved in OneDrive. What's the most direct way to give them access from inside Word?",
+"explain": "Share sends a link to a OneDrive file and lets you choose whether people can view or edit it.",
+"choices": [
+"Click Share (or File > Share) and invite them",
+"Print it and hand it over",
+"Save it to the Desktop",
+"Turn on Protected View"
+],
+"answer": 0
+},
+{
+"id": "m02-15",
+"module": 2,
+"moduleTitle": "Microsoft Office Essentials",
+"week": 1,
+"topic": "Office",
+"exams": [
+"midterm",
+"final"
+],
+"q": "AutoSave is on, and you deleted a page an hour ago by mistake. Which feature can bring back the earlier copy?",
+"explain": "With AutoSave and OneDrive, File > Info > Version History lets you open or restore earlier versions.",
+"choices": [
+"Version History",
+"Protected View",
+"Read Mode",
+"Compatibility Mode"
+],
+"answer": 0
+},
+{
+"id": "m02-16",
+"module": 2,
+"moduleTitle": "Microsoft Office Essentials",
+"week": 1,
+"topic": "Office",
+"exams": [
+"midterm",
+"final"
+],
+"q": "Excel is already open on a spreadsheet, and you need a fresh, empty workbook. What do you do?",
+"explain": "File > New starts a new file. Save As only saves a copy of the one you have open.",
+"choices": [
+"File > New > Blank workbook (or Ctrl + N)",
+"File > Save As",
+"File > Open",
+"Home > Clear"
+],
+"answer": 0
+},
+{
+"id": "m02-17",
+"module": 2,
+"moduleTitle": "Microsoft Office Essentials",
+"week": 1,
+"topic": "Office",
+"exams": [
+"midterm",
+"final"
+],
+"q": "You launch Word and see a screen listing your recent documents and a Blank document option before any file opens. What is that screen?",
+"explain": "The Start page lets you open a recent file, start a blank one or pick a template.",
+"choices": [
+"The Start page",
+"Backstage Print screen",
+"Protected View",
+"The Account page"
+],
+"answer": 0
+},
+{
+"id": "m02-18",
+"module": 2,
+"moduleTitle": "Microsoft Office Essentials",
+"week": 1,
+"topic": "Office",
+"exams": [
+"midterm",
+"final"
+],
+"q": "A file you need is in your Documents folder, and Word is already open. Which command finds it?",
+"explain": "File > Open lets you browse to any file on your computer or in OneDrive.",
+"choices": [
+"File > Open (Ctrl + O)",
+"File > New",
+"Insert > Object",
+"View > Zoom"
+],
+"answer": 0
+},
+{
+"id": "m02-19",
+"module": 2,
+"moduleTitle": "Microsoft Office Essentials",
+"week": 1,
+"topic": "Office",
+"exams": [
+"midterm",
+"final"
+],
+"q": "You have two Word documents open and want to put one away without closing Word itself. What should you use?",
+"explain": "File > Close (or Ctrl + W) closes just the current file.",
+"choices": [
+"File > Close",
+"Ctrl + Alt + Delete",
+"Restart the computer",
+"The Windows Start button"
+],
+"answer": 0
+},
+{
+"id": "m02-20",
+"module": 2,
+"moduleTitle": "Microsoft Office Essentials",
+"week": 1,
+"topic": "Office",
+"exams": [
+"midterm",
+"final"
+],
+"q": "A small business owner wants to write letters, track sales and build a slideshow for a pitch. Which product covers all three?",
+"explain": "Office is a set of apps for documents, spreadsheets, presentations and more.",
+"choices": [
+"Microsoft Office (Word, Excel and PowerPoint)",
+"File Explorer",
+"Windows Settings",
+"A web browser alone"
+],
+"answer": 0
+},
+{
+"id": "m02-21",
+"module": 2,
+"moduleTitle": "Microsoft Office Essentials",
+"week": 1,
+"topic": "Office",
+"exams": [
+"midterm",
+"final"
+],
+"q": "The Ribbon at the top of an Office app is organized into tabs, and each tab holds groups of related commands.",
+"explain": "True. For example, the Home tab has the Font, Paragraph and Styles groups.",
+"choices": [
+"True",
+"False"
+],
+"answer": 0,
+"tf": true
+},
+{
 "id": "m03-01",
 "module": 3,
 "moduleTitle": "Word Ch 1: Getting Started",
